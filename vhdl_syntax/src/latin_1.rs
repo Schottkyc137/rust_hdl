@@ -600,9 +600,10 @@ impl Latin1Str {
         latin1
     }
 
-    pub fn starts_with(&self, other: &Latin1String) -> bool {
+    pub fn starts_with(&self, other: impl AsRef<Latin1Str>) -> bool {
+        let other = other.as_ref();
         if other.len() <= self.len() {
-            self.inner[0..other.len()] == other.bytes
+            self.inner[0..other.len()] == other.inner
         } else {
             false
         }

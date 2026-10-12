@@ -9,4 +9,5 @@ repository.workspace = true
 readme.workspace = true
 
 [dependencies]
+salsa = "0.28.5"
 vhdl_syntax.workspace = true
