@@ -1,9 +1,7 @@
 use std::collections::HashMap;
 
 use crate::{
-    design_unit::{file_units, DesignUnitId, UnitKind},
-    source::SourceFile,
-    symbol::{CasedLatin1, Symbol},
+    design_unit::{Decl, decls_of_design}, source::{SourceFile, parse}, symbol::{CasedLatin1, Symbol},
 };
 
 /// The set of libraries, as declared by the project configuration.
@@ -33,52 +31,21 @@ pub struct Library {
     pub files: Vec<SourceFile>,
 }
 
-#[salsa::tracked]
-impl Library {
-    #[salsa::tracked]
-    pub fn primary(
-        self,
-        db: &'_ dyn salsa::Database,
-        name: Symbol<'_>,
-    ) -> Option<DesignUnitId<'_>> {
-        library_units(db, self).primaries.get(&name).copied()
-    }
-}
-
 #[derive(Debug, Default, Clone, PartialEq, Eq, salsa::SalsaValue)]
 pub struct LibraryIndex<'db> {
     /// Primary entities such as entities, packages, and configurations
-    pub primaries: HashMap<Symbol<'db>, DesignUnitId<'db>>,
-    /// Secondary entities such as architectures, or package bodies
-    pub secondaries: HashMap<(Symbol<'db>, Symbol<'db>), DesignUnitId<'db>>,
-    pub duplicates: Vec<DuplicateUnit<'db>>,
+    pub primaries: HashMap<Symbol<'db>, Decl<'db>>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, salsa::SalsaValue)]
-pub struct DuplicateUnit<'db> {
-    pub first: DesignUnitId<'db>,
-    pub duplicate: DesignUnitId<'db>,
+pub fn file_units<'db>(db: &'db dyn salsa::Database, file: &SourceFile) -> Vec<Decl<'db>> {
+    let p = parse(db, *file).clone();
+    decls_of_design(db, p.tree)
 }
 
-#[salsa::tracked(returns(ref))]
-pub fn library_units<'db>(db: &'db dyn salsa::Database, library: Library) -> LibraryIndex<'db> {
-    let mut index = LibraryIndex::default();
-    for &file in library.files(db) {
-        for header in file_units(db, file) {
-            let id = DesignUnitId::new(db, file, header.index);
-            let first = match header.kind {
-                UnitKind::Primary { name, .. } => *index.primaries.entry(name).or_insert(id),
-                UnitKind::Secondary { name, primary, .. } => {
-                    *index.secondaries.entry((primary, name)).or_insert(id)
-                }
-            };
-            if first != id {
-                index.duplicates.push(DuplicateUnit {
-                    first,
-                    duplicate: id,
-                });
-            }
-        }
-    }
-    index
+pub fn library_units<'db>(db: &'db dyn salsa::Database, library: Library) -> Vec<Decl<'db>> {
+    library
+        .files(db)
+        .iter()
+        .flat_map(|file| file_units(db, file))
+        .collect()
 }

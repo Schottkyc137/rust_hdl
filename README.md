@@ -9,7 +9,8 @@ loaded.
 I very much appreciate help from other people especially regarding semantic analysis of VHDL. You do not need to be a
 programmer to help, it is even more helpful to interpret and clarify the VHDL standard and provide minimal examples and
 describe how they should work according to the standard. Further information about contributing can be found by reading
-the [Contributors Guide](https://github.com/kraigher/rust_hdl/wiki/Contributor-Guide)
+the [Contributors Guide](https://github.com/kraigher/rust_hdl/wiki/Contributor-Guide).
+If you utilize AI when contributing, make sure to read our [AI Policy](./AI_POLICY.md)
 
 [![Chat](https://img.shields.io/matrix/VHDL-LS:matrix.org)](https://matrix.to/#/#VHDL-LS:matrix.org)
 [![Build Status](https://github.com/kraigher/rust_hdl/workflows/Build%20%26%20test%20all%20configs/badge.svg)](https://github.com/kraigher/rust_hdl/actions?query=workflow%3A%22Build+%26+test+all+configs%22)
@@ -172,6 +173,8 @@ UNISIM.is_third_party = true
 
 [lint]
 unused = 'error' # Upgrade the 'unused' diagnostic to the 'error' severity
+never_read = 'warning' # Warn about signals/variables that are assigned but never read
+uninitialized = 'error' # Flag signals/variables/ports that are read but never assigned
 unnecessary_work_library = false # Disable linting for the 'library work;' statement
 ```
 
