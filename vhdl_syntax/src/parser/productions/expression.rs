@@ -69,8 +69,24 @@ impl Parser {
         )
     }
 
+    fn is_aggregate(&mut self) -> bool {
+        // A single positional element is never an aggregate (LRM §9.3.3.1)
+        matches!(
+            self.lookahead_skip_n(1, [RightArrow, Comma, SemiColon]),
+            Ok((RightArrow | Comma, _))
+        )
+    }
+
     pub(crate) fn parenthesized_expression_or_aggregate(&mut self) -> CompletedMarker {
-        self.node(ParenthesizedExpressionOrAggregate, Parser::aggregate_inner)
+        if self.is_aggregate() {
+            self.aggregate()
+        } else {
+            self.node(ParenthesizedConditionalExpression, |p| {
+                p.expect_token(LeftPar);
+                p.conditional_expression();
+                p.expect_token(RightPar);
+            })
+        }
     }
 
     /// Finalize a primary.
@@ -80,17 +96,22 @@ impl Parser {
     /// with binary operators should follow up with `expression_from_primary`
     pub(crate) fn continue_primary_after_name(&mut self, name: CompletedMarker) -> CompletedMarker {
         if self.next_is(Tick) {
-            let marker = name.precede(self, QualifiedExpression);
             self.skip();
             if self.standard() >= VHDLStandard::VHDL2019
                 && self.next_is(LeftPar)
                 && self.next_nth_is(RightPar, 1)
             {
-                self.node(ParenthesizedExpressionOrAggregate, |p| p.skip_n(2));
+                self.skip_n(2); // ()
+                name.precede(self, QualExprEmpty).complete(self)
+            } else if self.is_aggregate() {
+                self.aggregate();
+                name.precede(self, QualExprAggregate).complete(self)
             } else {
-                self.parenthesized_expression_or_aggregate();
+                self.expect_token(LeftPar);
+                self.expression();
+                self.expect_token(RightPar);
+                name.precede(self, QualExprExpr).complete(self)
             }
-            marker.complete(self)
         } else {
             name.precede(self, NameExpression).complete(self)
         }
@@ -434,6 +455,17 @@ mod tests {
             Parser::expression,
             "(a when b else c) + 1"
         ));
+    }
+
+    #[test]
+    fn conditional_expression_in_aggregate() {
+        assert_recovery_snapshot!(VHDL2019, "(a when b else c, d)", Parser::expression);
+        assert_recovery_snapshot!(VHDL2019, "(x => a when b else c)", Parser::expression);
+    }
+
+    #[test]
+    fn unclosed_parenthesis_does_not_look_past_semicolon() {
+        assert_recovery_snapshot!(VHDL2008, "(a; b => c)", Parser::expression);
     }
 
     #[test]

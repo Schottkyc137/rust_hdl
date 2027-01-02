@@ -3,28 +3,22 @@ source: vhdl_syntax/src/parser/productions/expression.rs
 expression: "expr_to_test_text(\"mark0'(0) < mark1'(1)\")"
 ---
 BinaryExpression
-  QualifiedExpression
+  QualExprExpr
     Name
       NameDesignatorPrefix
         Identifier 'mark0'
     Tick
-    ParenthesizedExpressionOrAggregate
-      LeftPar
-      ElementAssociationList
-        ElementAssociation
-          LiteralExpression
-            AbstractLiteral '0'
-      RightPar
+    LeftPar
+    LiteralExpression
+      AbstractLiteral '0'
+    RightPar
   LT
-  QualifiedExpression
+  QualExprExpr
     Name
       NameDesignatorPrefix
         Identifier 'mark1'
     Tick
-    ParenthesizedExpressionOrAggregate
-      LeftPar
-      ElementAssociationList
-        ElementAssociation
-          LiteralExpression
-            AbstractLiteral '1'
-      RightPar
+    LeftPar
+    LiteralExpression
+      AbstractLiteral '1'
+    RightPar

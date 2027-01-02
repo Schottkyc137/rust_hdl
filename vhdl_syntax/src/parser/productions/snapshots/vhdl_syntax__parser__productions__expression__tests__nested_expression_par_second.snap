@@ -6,14 +6,12 @@ BinaryExpression
   LiteralExpression
     AbstractLiteral '1'
   Plus
-  ParenthesizedExpressionOrAggregate
+  ParenthesizedConditionalExpression
     LeftPar
-    ElementAssociationList
-      ElementAssociation
-        BinaryExpression
-          LiteralExpression
-            AbstractLiteral '2'
-          Plus
-          LiteralExpression
-            AbstractLiteral '3'
+    BinaryExpression
+      LiteralExpression
+        AbstractLiteral '2'
+      Plus
+      LiteralExpression
+        AbstractLiteral '3'
     RightPar

@@ -1,7 +1,7 @@
 use vhdl_syntax::syntax::{
     valid_nodes::{ValidConditionalExpression, ValidExpression},
     validate::valid_node::Valid,
-    ExpressionSyntax, IfStatementSyntax, ParenthesizedExpressionOrAggregateSyntax,
+    ExpressionSyntax, IfStatementSyntax, ParenthesizedConditionalExpressionSyntax,
 };
 
 use crate::{
@@ -31,26 +31,13 @@ use crate::{
 pub struct NoParensAroundIf;
 
 fn emit_redundant_parens(
-    condition: &Valid<ParenthesizedExpressionOrAggregateSyntax>,
+    condition: &Valid<ParenthesizedConditionalExpressionSyntax>,
     ctx: &mut super::AstRuleCtx,
     name: &str,
 ) {
-    let Some(assoc_list) = condition.element_association_list() else {
-        return;
-    };
-    let mut associations = assoc_list.element_associations();
-    let Some(association) = associations.next() else {
-        return;
-    };
-    if associations.next().is_some() {
-        return;
-    }
-    if association.element_choices().is_some() {
-        return;
-    }
     // `if (a when b else c) then` requires the parentheses
     if matches!(
-        association.conditional_expression().alternative(),
+        condition.conditional_expression().alternative(),
         ValidConditionalExpression::WhenElseExpression(_)
     ) {
         return;
@@ -71,9 +58,9 @@ fn emit_redundant_parens(
 
 fn as_paren_expression(
     condition: &Valid<ExpressionSyntax>,
-) -> Option<Valid<ParenthesizedExpressionOrAggregateSyntax>> {
+) -> Option<Valid<ParenthesizedConditionalExpressionSyntax>> {
     match condition.alternative() {
-        ValidExpression::ParenthesizedExpressionOrAggregate(expr) => Some(expr),
+        ValidExpression::ParenthesizedConditionalExpression(expr) => Some(expr),
         _ => None,
     }
 }

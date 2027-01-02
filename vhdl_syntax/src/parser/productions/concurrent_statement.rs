@@ -269,7 +269,7 @@ impl Parser {
                 let unknown = self.start_unknown();
                 self.opt_label();
                 self.opt_token(Keyword(Kw::Postponed));
-                self.node(AggregateTarget, Parser::aggregate);
+                self.target();
                 self.expect_token(LTE);
                 let marker = self.signal_assignment_after_lte(unknown);
                 self.expect_token(SemiColon);

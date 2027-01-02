@@ -4,12 +4,12 @@ expression: "to_test_text(Parser::actual_part, \"T'(1, 2, 3)\")"
 ---
 ActualPart
   ActualPartExpression
-    QualifiedExpression
+    QualExprAggregate
       Name
         NameDesignatorPrefix
           Identifier 'T'
       Tick
-      ParenthesizedExpressionOrAggregate
+      Aggregate
         LeftPar
         ElementAssociationList
           ElementAssociation

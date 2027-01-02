@@ -6,21 +6,19 @@ expression: "$crate :: parser :: test_utils :: render_recovery(code, & tree, & d
 (a when b)
 
 == tree ==
-ParenthesizedExpressionOrAggregate
+ParenthesizedConditionalExpression
   LeftPar
-  ElementAssociationList
-    ElementAssociation
-      WhenElseExpression
-        WhenExpression
-          NameExpression
-            Name
-              NameDesignatorPrefix
-                Identifier 'a'
-          Keyword(When)
-          NameExpression
-            Name
-              NameDesignatorPrefix
-                Identifier 'b'
+  WhenElseExpression
+    WhenExpression
+      NameExpression
+        Name
+          NameDesignatorPrefix
+            Identifier 'a'
+      Keyword(When)
+      NameExpression
+        Name
+          NameDesignatorPrefix
+            Identifier 'b'
   RightPar
 
 == diagnostics ==

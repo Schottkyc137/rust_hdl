@@ -311,10 +311,9 @@ pub(crate) fn sync_tokens_for_node_kind(nk: NodeKind) -> &'static [TokenKind] {
         | NodeKind::EntityClassEntry
         | NodeKind::IndexSubtypeDefinition
         | NodeKind::RecordElementResolution => &[Comma, RightPar],
-        NodeKind::Aggregate
-        | NodeKind::AggregateTarget
-        | NodeKind::NameTarget
-        | NodeKind::CaseStatementPreamble => &[Keyword(Kw::End), Keyword(Kw::When)],
+        NodeKind::AggregateTarget | NodeKind::NameTarget | NodeKind::CaseStatementPreamble => {
+            &[Keyword(Kw::End), Keyword(Kw::When)]
+        }
         NodeKind::ConditionClause => &[Keyword(Kw::For), SemiColon],
         NodeKind::ElseWhenExpression
         | NodeKind::ElseWhenExpressionOrUnaffected
@@ -1117,7 +1116,8 @@ pub(crate) fn sync_tokens_for_node_kind(nk: NodeKind) -> &'static [TokenKind] {
             RightArrow,
             StringLiteral,
         ],
-        NodeKind::SubtypeIndicationAllocator
+        NodeKind::Aggregate
+        | NodeKind::SubtypeIndicationAllocator
         | NodeKind::QualifiedExpressionAllocator
         | NodeKind::AttributeName
         | NodeKind::BinaryExpression
@@ -1125,13 +1125,15 @@ pub(crate) fn sync_tokens_for_node_kind(nk: NodeKind) -> &'static [TokenKind] {
         | NodeKind::LiteralExpression
         | NodeKind::Name
         | NodeKind::NameExpression
-        | NodeKind::ParenthesizedExpressionOrAggregate
+        | NodeKind::ParenthesizedConditionalExpression
         | NodeKind::ParenthesizedExpressionList
         | NodeKind::ParenthesizedDiscreteRange
         | NodeKind::FunctionCall
         | NodeKind::PhysicalLiteral
         | NodeKind::PhysicalLiteralExpression
-        | NodeKind::QualifiedExpression
+        | NodeKind::QualExprExpr
+        | NodeKind::QualExprAggregate
+        | NodeKind::QualExprEmpty
         | NodeKind::RangeConstraint
         | NodeKind::SelectedName
         | NodeKind::UnaryExpression => &[

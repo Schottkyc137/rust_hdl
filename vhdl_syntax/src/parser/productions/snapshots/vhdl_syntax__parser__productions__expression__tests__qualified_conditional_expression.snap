@@ -1,0 +1,29 @@
+---
+source: vhdl_syntax/src/parser/productions/expression.rs
+expression: "to_test_text_2019(Parser::expression, \"t'(a when b else c)\")"
+---
+QualifiedExpression
+  Name
+    NameDesignatorPrefix
+      Identifier 't'
+  Tick
+  ParenthesizedConditionalExpression
+    LeftPar
+    WhenElseExpression
+      WhenExpression
+        NameExpression
+          Name
+            NameDesignatorPrefix
+              Identifier 'a'
+        Keyword(When)
+        NameExpression
+          Name
+            NameDesignatorPrefix
+              Identifier 'b'
+      ElseExpression
+        Keyword(Else)
+        NameExpression
+          Name
+            NameDesignatorPrefix
+              Identifier 'c'
+    RightPar

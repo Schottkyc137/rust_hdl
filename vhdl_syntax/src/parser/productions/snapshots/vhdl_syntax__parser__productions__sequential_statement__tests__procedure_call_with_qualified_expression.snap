@@ -14,19 +14,16 @@ ProcedureCallStatement
             NameDesignatorPrefix
               Identifier 'l'
         Comma
-        QualifiedExpression
+        QualExprExpr
           Name
             NameDesignatorPrefix
               Identifier 'string'
           Tick
-          ParenthesizedExpressionOrAggregate
-            LeftPar
-            ElementAssociationList
-              ElementAssociation
-                NameExpression
-                  Name
-                    NameDesignatorPrefix
-                      StringLiteral '"L: "'
-            RightPar
+          LeftPar
+          NameExpression
+            Name
+              NameDesignatorPrefix
+                StringLiteral '"L: "'
+          RightPar
       RightPar
   SemiColon

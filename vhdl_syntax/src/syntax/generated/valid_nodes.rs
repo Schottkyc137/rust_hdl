@@ -1849,12 +1849,8 @@ impl Valid<ElementAssociationSyntax> {
     pub fn element_choices(&self) -> Option<Valid<ElementChoicesSyntax>> {
         self.inner().element_choices().map(Valid::new_unchecked)
     }
-    pub fn conditional_expression(&self) -> Valid<ConditionalExpressionSyntax> {
-        Valid::new_unchecked(
-            self.inner()
-                .conditional_expression()
-                .expect("node must be valid"),
-        )
+    pub fn expression(&self) -> Valid<ExpressionSyntax> {
+        Valid::new_unchecked(self.inner().expression().expect("node must be valid"))
     }
 }
 impl Valid<ElementAssociationListSyntax> {
@@ -2470,7 +2466,8 @@ pub enum ValidExpression {
     PhysicalLiteralExpression(Valid<PhysicalLiteralExpressionSyntax>),
     UnaryExpression(Valid<UnaryExpressionSyntax>),
     BinaryExpression(Valid<BinaryExpressionSyntax>),
-    ParenthesizedExpressionOrAggregate(Valid<ParenthesizedExpressionOrAggregateSyntax>),
+    ParenthesizedConditionalExpression(Valid<ParenthesizedConditionalExpressionSyntax>),
+    Aggregate(Valid<AggregateSyntax>),
     Allocator(Valid<AllocatorSyntax>),
     NameExpression(Valid<NameExpressionSyntax>),
     QualifiedExpression(Valid<QualifiedExpressionSyntax>),
@@ -2490,10 +2487,13 @@ impl Valid<ExpressionSyntax> {
             ExpressionSyntax::BinaryExpression(inner) => {
                 ValidExpression::BinaryExpression(Valid::new_unchecked(inner.clone()))
             }
-            ExpressionSyntax::ParenthesizedExpressionOrAggregate(inner) => {
-                ValidExpression::ParenthesizedExpressionOrAggregate(Valid::new_unchecked(
+            ExpressionSyntax::ParenthesizedConditionalExpression(inner) => {
+                ValidExpression::ParenthesizedConditionalExpression(Valid::new_unchecked(
                     inner.clone(),
                 ))
+            }
+            ExpressionSyntax::Aggregate(inner) => {
+                ValidExpression::Aggregate(Valid::new_unchecked(inner.clone()))
             }
             ExpressionSyntax::Allocator(inner) => {
                 ValidExpression::Allocator(Valid::new_unchecked(inner.clone()))
@@ -4655,6 +4655,21 @@ impl Valid<ParenthesizedConditionSyntax> {
         self.inner().right_par_token().expect("node must be valid")
     }
 }
+impl Valid<ParenthesizedConditionalExpressionSyntax> {
+    pub fn left_par_token(&self) -> SyntaxToken {
+        self.inner().left_par_token().expect("node must be valid")
+    }
+    pub fn conditional_expression(&self) -> Valid<ConditionalExpressionSyntax> {
+        Valid::new_unchecked(
+            self.inner()
+                .conditional_expression()
+                .expect("node must be valid"),
+        )
+    }
+    pub fn right_par_token(&self) -> SyntaxToken {
+        self.inner().right_par_token().expect("node must be valid")
+    }
+}
 impl Valid<ParenthesizedDiscreteRangeSyntax> {
     pub fn left_par_token(&self) -> SyntaxToken {
         self.inner().left_par_token().expect("node must be valid")
@@ -4704,19 +4719,6 @@ impl Valid<ParenthesizedExpressionListSyntax> {
     }
     pub fn expression_list(&self) -> Valid<ExpressionListSyntax> {
         Valid::new_unchecked(self.inner().expression_list().expect("node must be valid"))
-    }
-    pub fn right_par_token(&self) -> SyntaxToken {
-        self.inner().right_par_token().expect("node must be valid")
-    }
-}
-impl Valid<ParenthesizedExpressionOrAggregateSyntax> {
-    pub fn left_par_token(&self) -> SyntaxToken {
-        self.inner().left_par_token().expect("node must be valid")
-    }
-    pub fn element_association_list(&self) -> Option<Valid<ElementAssociationListSyntax>> {
-        self.inner()
-            .element_association_list()
-            .map(Valid::new_unchecked)
     }
     pub fn right_par_token(&self) -> SyntaxToken {
         self.inner().right_par_token().expect("node must be valid")
@@ -5500,21 +5502,67 @@ impl Valid<ProtectedTypeInstantiationDefinitionSyntax> {
         self.inner().generic_map_aspect().map(Valid::new_unchecked)
     }
 }
-impl Valid<QualifiedExpressionSyntax> {
+impl Valid<QualExprAggregateSyntax> {
     pub fn type_mark(&self) -> Valid<NameSyntax> {
         Valid::new_unchecked(self.inner().type_mark().expect("node must be valid"))
     }
     pub fn tick_token(&self) -> SyntaxToken {
         self.inner().tick_token().expect("node must be valid")
     }
-    pub fn parenthesized_expression_or_aggregate(
-        &self,
-    ) -> Valid<ParenthesizedExpressionOrAggregateSyntax> {
-        Valid::new_unchecked(
-            self.inner()
-                .parenthesized_expression_or_aggregate()
-                .expect("node must be valid"),
-        )
+    pub fn aggregate(&self) -> Valid<AggregateSyntax> {
+        Valid::new_unchecked(self.inner().aggregate().expect("node must be valid"))
+    }
+}
+impl Valid<QualExprEmptySyntax> {
+    pub fn type_mark(&self) -> Valid<NameSyntax> {
+        Valid::new_unchecked(self.inner().type_mark().expect("node must be valid"))
+    }
+    pub fn tick_token(&self) -> SyntaxToken {
+        self.inner().tick_token().expect("node must be valid")
+    }
+    pub fn left_par_token(&self) -> SyntaxToken {
+        self.inner().left_par_token().expect("node must be valid")
+    }
+    pub fn right_par_token(&self) -> SyntaxToken {
+        self.inner().right_par_token().expect("node must be valid")
+    }
+}
+impl Valid<QualExprExprSyntax> {
+    pub fn type_mark(&self) -> Valid<NameSyntax> {
+        Valid::new_unchecked(self.inner().type_mark().expect("node must be valid"))
+    }
+    pub fn tick_token(&self) -> SyntaxToken {
+        self.inner().tick_token().expect("node must be valid")
+    }
+    pub fn left_par_token(&self) -> SyntaxToken {
+        self.inner().left_par_token().expect("node must be valid")
+    }
+    pub fn expression(&self) -> Valid<ExpressionSyntax> {
+        Valid::new_unchecked(self.inner().expression().expect("node must be valid"))
+    }
+    pub fn right_par_token(&self) -> SyntaxToken {
+        self.inner().right_par_token().expect("node must be valid")
+    }
+}
+#[derive(Debug, Clone)]
+pub enum ValidQualifiedExpression {
+    QualExprExpr(Valid<QualExprExprSyntax>),
+    QualExprAggregate(Valid<QualExprAggregateSyntax>),
+    QualExprEmpty(Valid<QualExprEmptySyntax>),
+}
+impl Valid<QualifiedExpressionSyntax> {
+    pub fn alternative(&self) -> ValidQualifiedExpression {
+        match self.inner() {
+            QualifiedExpressionSyntax::QualExprExpr(inner) => {
+                ValidQualifiedExpression::QualExprExpr(Valid::new_unchecked(inner.clone()))
+            }
+            QualifiedExpressionSyntax::QualExprAggregate(inner) => {
+                ValidQualifiedExpression::QualExprAggregate(Valid::new_unchecked(inner.clone()))
+            }
+            QualifiedExpressionSyntax::QualExprEmpty(inner) => {
+                ValidQualifiedExpression::QualExprEmpty(Valid::new_unchecked(inner.clone()))
+            }
+        }
     }
 }
 impl Valid<QualifiedExpressionAllocatorSyntax> {

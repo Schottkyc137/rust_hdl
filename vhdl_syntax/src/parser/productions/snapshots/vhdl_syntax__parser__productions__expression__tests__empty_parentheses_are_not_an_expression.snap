@@ -6,9 +6,9 @@ expression: "$crate :: parser :: test_utils :: render_recovery(code, & tree, & d
 ()
 
 == tree ==
-ParenthesizedExpressionOrAggregate
+ParenthesizedConditionalExpression
   LeftPar
   RightPar
 
 == diagnostics ==
-1:2 expected ElementAssociationList
+1:2 expected Identifier, StringLiteral, CharacterLiteral, '<<', BitStringLiteral, 'null', AbstractLiteral, '(' or 'new'

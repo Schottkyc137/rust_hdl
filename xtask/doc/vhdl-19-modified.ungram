@@ -706,11 +706,6 @@ Literal =
 | '#bit_string_literal'
 | 'null'
 
-ParenthesizedExpressionOrAggregate =
-  '('
-  element_association_list:(ElementAssociation (',' ElementAssociation)*)?
-  ')'
-
 UnaryOperator =
   '??'
 | '+'
@@ -771,18 +766,22 @@ BinaryExpression =
   Lhs BinaryOperator Rhs
 
 QualifiedExpression =
-  TypeMark '\'' ParenthesizedExpressionOrAggregate
+  qual_expr_expr:(TypeMark '\'' '(' Expression ')')
+| qual_expr_aggregate:(TypeMark '\'' Aggregate)
+| qual_expr_empty:(TypeMark '\'' '(' ')')
 
 Expression =
   literal_expression:Literal
 | physical_literal_expression:PhysicalLiteral
 | UnaryExpression
 | BinaryExpression
-| ParenthesizedExpressionOrAggregate
+| parenthesized_conditional_expression:('(' ConditionalExpression ')')
+| Aggregate
 | Allocator
 | name_expression:Name
 | QualifiedExpression
 
+// A single positional element, `(a)`, is a parenthesized expression except in a `Target`.
 Aggregate =
   '('
   element_association_list:(ElementAssociation (',' ElementAssociation)*)
@@ -798,10 +797,8 @@ Choice =
 Choices =
   Choice ('|' Choice)*
 
-// `ConditionalExpression` is only legal in a parenthesized expression, not in an
-// aggregate. The two share `ParenthesizedExpressionOrAggregate`.
 ElementAssociation =
-  element_choices:(Choices '=>')? ConditionalExpression
+  element_choices:(Choices '=>')? Expression
 
 //==============================================================================
 // § 8: Names

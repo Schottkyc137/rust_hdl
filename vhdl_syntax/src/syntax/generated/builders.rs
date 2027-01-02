@@ -4325,30 +4325,27 @@ impl From<ElementArrayModeViewIndicationBuilder> for ElementArrayModeViewIndicat
 }
 pub struct ElementAssociationBuilder {
     element_choices: Option<ElementChoicesSyntax>,
-    conditional_expression: ConditionalExpressionSyntax,
+    expression: ExpressionSyntax,
 }
 impl ElementAssociationBuilder {
-    pub fn new(conditional_expression: impl Into<ConditionalExpressionSyntax>) -> Self {
+    pub fn new(expression: impl Into<ExpressionSyntax>) -> Self {
         Self {
             element_choices: None,
-            conditional_expression: conditional_expression.into(),
+            expression: expression.into(),
         }
     }
     pub fn with_element_choices(mut self, n: impl Into<ElementChoicesSyntax>) -> Self {
         self.element_choices = Some(n.into());
         self
     }
-    pub fn with_conditional_expression(
-        mut self,
-        n: impl Into<ConditionalExpressionSyntax>,
-    ) -> Self {
-        self.conditional_expression = n.into();
+    pub fn with_expression(mut self, n: impl Into<ExpressionSyntax>) -> Self {
+        self.expression = n.into();
         self
     }
     pub fn build(self) -> ElementAssociationSyntax {
         RawNodeBuilder::new()
             .push_opt_node(self.element_choices)
-            .push_node(self.conditional_expression)
+            .push_node(self.expression)
             .finish()
     }
 }
@@ -10590,6 +10587,55 @@ impl From<ParenthesizedConditionBuilder> for ParenthesizedConditionSyntax {
         value.build()
     }
 }
+pub struct ParenthesizedConditionalExpressionBuilder {
+    left_par_token: Token,
+    conditional_expression: ConditionalExpressionSyntax,
+    right_par_token: Token,
+}
+impl ParenthesizedConditionalExpressionBuilder {
+    pub fn new(conditional_expression: impl Into<ConditionalExpressionSyntax>) -> Self {
+        Self {
+            left_par_token: TokenKind::LeftPar.canonical_token().unwrap(),
+            conditional_expression: conditional_expression.into(),
+            right_par_token: TokenKind::RightPar.canonical_token().unwrap(),
+        }
+    }
+    pub fn with_left_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.left_par_token = t.into();
+        self
+    }
+    pub fn with_left_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.left_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn with_conditional_expression(
+        mut self,
+        n: impl Into<ConditionalExpressionSyntax>,
+    ) -> Self {
+        self.conditional_expression = n.into();
+        self
+    }
+    pub fn with_right_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.right_par_token = t.into();
+        self
+    }
+    pub fn with_right_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.right_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn build(self) -> ParenthesizedConditionalExpressionSyntax {
+        RawNodeBuilder::new()
+            .push_token(self.left_par_token)
+            .push_node(self.conditional_expression)
+            .push_token(self.right_par_token)
+            .finish()
+    }
+}
+impl From<ParenthesizedConditionalExpressionBuilder> for ParenthesizedConditionalExpressionSyntax {
+    fn from(value: ParenthesizedConditionalExpressionBuilder) -> Self {
+        value.build()
+    }
+}
 pub struct ParenthesizedDiscreteRangeBuilder {
     left_par_token: Token,
     discrete_range_list: DiscreteRangeListSyntax,
@@ -10777,60 +10823,6 @@ impl ParenthesizedExpressionListBuilder {
 }
 impl From<ParenthesizedExpressionListBuilder> for ParenthesizedExpressionListSyntax {
     fn from(value: ParenthesizedExpressionListBuilder) -> Self {
-        value.build()
-    }
-}
-pub struct ParenthesizedExpressionOrAggregateBuilder {
-    left_par_token: Token,
-    element_association_list: Option<ElementAssociationListSyntax>,
-    right_par_token: Token,
-}
-impl Default for ParenthesizedExpressionOrAggregateBuilder {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-impl ParenthesizedExpressionOrAggregateBuilder {
-    pub fn new() -> Self {
-        Self {
-            left_par_token: TokenKind::LeftPar.canonical_token().unwrap(),
-            element_association_list: None,
-            right_par_token: TokenKind::RightPar.canonical_token().unwrap(),
-        }
-    }
-    pub fn with_left_par_token(mut self, t: impl Into<Token>) -> Self {
-        self.left_par_token = t.into();
-        self
-    }
-    pub fn with_left_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
-        self.left_par_token.set_leading_trivia(trivia);
-        self
-    }
-    pub fn with_element_association_list(
-        mut self,
-        n: impl Into<ElementAssociationListSyntax>,
-    ) -> Self {
-        self.element_association_list = Some(n.into());
-        self
-    }
-    pub fn with_right_par_token(mut self, t: impl Into<Token>) -> Self {
-        self.right_par_token = t.into();
-        self
-    }
-    pub fn with_right_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
-        self.right_par_token.set_leading_trivia(trivia);
-        self
-    }
-    pub fn build(self) -> ParenthesizedExpressionOrAggregateSyntax {
-        RawNodeBuilder::new()
-            .push_token(self.left_par_token)
-            .push_opt_node(self.element_association_list)
-            .push_token(self.right_par_token)
-            .finish()
-    }
-}
-impl From<ParenthesizedExpressionOrAggregateBuilder> for ParenthesizedExpressionOrAggregateSyntax {
-    fn from(value: ParenthesizedExpressionOrAggregateBuilder) -> Self {
         value.build()
     }
 }
@@ -12396,18 +12388,17 @@ impl From<ProtectedTypeInstantiationDefinitionBuilder>
         value.build()
     }
 }
-pub struct QualifiedExpressionBuilder {
+pub struct QualExprAggregateBuilder {
     type_mark: NameSyntax,
     tick_token: Token,
-    parenthesized_expression_or_aggregate: ParenthesizedExpressionOrAggregateSyntax,
+    aggregate: AggregateSyntax,
 }
-impl QualifiedExpressionBuilder {
-    pub fn new(type_mark: impl Into<NameSyntax>) -> Self {
+impl QualExprAggregateBuilder {
+    pub fn new(type_mark: impl Into<NameSyntax>, aggregate: impl Into<AggregateSyntax>) -> Self {
         Self {
             type_mark: type_mark.into(),
             tick_token: TokenKind::Tick.canonical_token().unwrap(),
-            parenthesized_expression_or_aggregate:
-                ParenthesizedExpressionOrAggregateBuilder::default().build(),
+            aggregate: aggregate.into(),
         }
     }
     pub fn with_type_mark(mut self, n: impl Into<NameSyntax>) -> Self {
@@ -12422,23 +12413,141 @@ impl QualifiedExpressionBuilder {
         self.tick_token.set_leading_trivia(trivia);
         self
     }
-    pub fn with_parenthesized_expression_or_aggregate(
-        mut self,
-        n: impl Into<ParenthesizedExpressionOrAggregateSyntax>,
-    ) -> Self {
-        self.parenthesized_expression_or_aggregate = n.into();
+    pub fn with_aggregate(mut self, n: impl Into<AggregateSyntax>) -> Self {
+        self.aggregate = n.into();
         self
     }
-    pub fn build(self) -> QualifiedExpressionSyntax {
+    pub fn build(self) -> QualExprAggregateSyntax {
         RawNodeBuilder::new()
             .push_node(self.type_mark)
             .push_token(self.tick_token)
-            .push_node(self.parenthesized_expression_or_aggregate)
+            .push_node(self.aggregate)
             .finish()
     }
 }
-impl From<QualifiedExpressionBuilder> for QualifiedExpressionSyntax {
-    fn from(value: QualifiedExpressionBuilder) -> Self {
+impl From<QualExprAggregateBuilder> for QualExprAggregateSyntax {
+    fn from(value: QualExprAggregateBuilder) -> Self {
+        value.build()
+    }
+}
+pub struct QualExprEmptyBuilder {
+    type_mark: NameSyntax,
+    tick_token: Token,
+    left_par_token: Token,
+    right_par_token: Token,
+}
+impl QualExprEmptyBuilder {
+    pub fn new(type_mark: impl Into<NameSyntax>) -> Self {
+        Self {
+            type_mark: type_mark.into(),
+            tick_token: TokenKind::Tick.canonical_token().unwrap(),
+            left_par_token: TokenKind::LeftPar.canonical_token().unwrap(),
+            right_par_token: TokenKind::RightPar.canonical_token().unwrap(),
+        }
+    }
+    pub fn with_type_mark(mut self, n: impl Into<NameSyntax>) -> Self {
+        self.type_mark = n.into();
+        self
+    }
+    pub fn with_tick_token(mut self, t: impl Into<Token>) -> Self {
+        self.tick_token = t.into();
+        self
+    }
+    pub fn with_tick_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.tick_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn with_left_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.left_par_token = t.into();
+        self
+    }
+    pub fn with_left_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.left_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn with_right_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.right_par_token = t.into();
+        self
+    }
+    pub fn with_right_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.right_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn build(self) -> QualExprEmptySyntax {
+        RawNodeBuilder::new()
+            .push_node(self.type_mark)
+            .push_token(self.tick_token)
+            .push_token(self.left_par_token)
+            .push_token(self.right_par_token)
+            .finish()
+    }
+}
+impl From<QualExprEmptyBuilder> for QualExprEmptySyntax {
+    fn from(value: QualExprEmptyBuilder) -> Self {
+        value.build()
+    }
+}
+pub struct QualExprExprBuilder {
+    type_mark: NameSyntax,
+    tick_token: Token,
+    left_par_token: Token,
+    expression: ExpressionSyntax,
+    right_par_token: Token,
+}
+impl QualExprExprBuilder {
+    pub fn new(type_mark: impl Into<NameSyntax>, expression: impl Into<ExpressionSyntax>) -> Self {
+        Self {
+            type_mark: type_mark.into(),
+            tick_token: TokenKind::Tick.canonical_token().unwrap(),
+            left_par_token: TokenKind::LeftPar.canonical_token().unwrap(),
+            expression: expression.into(),
+            right_par_token: TokenKind::RightPar.canonical_token().unwrap(),
+        }
+    }
+    pub fn with_type_mark(mut self, n: impl Into<NameSyntax>) -> Self {
+        self.type_mark = n.into();
+        self
+    }
+    pub fn with_tick_token(mut self, t: impl Into<Token>) -> Self {
+        self.tick_token = t.into();
+        self
+    }
+    pub fn with_tick_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.tick_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn with_left_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.left_par_token = t.into();
+        self
+    }
+    pub fn with_left_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.left_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn with_expression(mut self, n: impl Into<ExpressionSyntax>) -> Self {
+        self.expression = n.into();
+        self
+    }
+    pub fn with_right_par_token(mut self, t: impl Into<Token>) -> Self {
+        self.right_par_token = t.into();
+        self
+    }
+    pub fn with_right_par_token_trivia(mut self, trivia: TriviaBuf) -> Self {
+        self.right_par_token.set_leading_trivia(trivia);
+        self
+    }
+    pub fn build(self) -> QualExprExprSyntax {
+        RawNodeBuilder::new()
+            .push_node(self.type_mark)
+            .push_token(self.tick_token)
+            .push_token(self.left_par_token)
+            .push_node(self.expression)
+            .push_token(self.right_par_token)
+            .finish()
+    }
+}
+impl From<QualExprExprBuilder> for QualExprExprSyntax {
+    fn from(value: QualExprExprBuilder) -> Self {
         value.build()
     }
 }

@@ -4,7 +4,7 @@ expression: "to_test_text(Parser::actual_part, \"(a, b, c)\")"
 ---
 ActualPart
   ActualPartExpression
-    ParenthesizedExpressionOrAggregate
+    Aggregate
       LeftPar
       ElementAssociationList
         ElementAssociation

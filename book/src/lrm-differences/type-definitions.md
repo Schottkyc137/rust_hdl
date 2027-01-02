@@ -40,17 +40,3 @@ IncompleteTypeDefinition =
  | AccessIncompleteTypeDefinition
  | FileIncompleteTypeDefinition
 ```
-
-### Array Incomplete Type Definition
-
-```diff
-ArrayIndexIncompleteType =
-   IndexSubtypeDefinition
--| IndexConstraint
-+| DiscreteRange
- | UnspecifiedTypeIndication
-```
-
-The change is due to a likely mistake in the LRM (see the [discussion](https://gitlab.com/IEEE-P1076/VHDL-Issues/-/work_items/58)).
-Taken literally, the LRM would require double parentheses around an `IndexConstraint`.
-Using a `DiscreteRange` avoids having to write the double parentheses.

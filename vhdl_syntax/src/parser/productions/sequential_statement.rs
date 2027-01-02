@@ -205,22 +205,18 @@ impl Parser {
         });
     }
 
-    pub(crate) fn aggregate(&mut self) {
+    pub(crate) fn aggregate(&mut self) -> CompletedMarker {
         self.node(Aggregate, |p| {
-            p.aggregate_inner();
-        });
-    }
-
-    pub(crate) fn aggregate_inner(&mut self) {
-        self.expect_token(LeftPar);
-        self.separated_list(ElementAssociationList, Parser::element_association, Comma);
-        self.expect_token(RightPar);
+            p.expect_token(LeftPar);
+            p.separated_list(ElementAssociationList, Parser::element_association, Comma);
+            p.expect_token(RightPar);
+        })
     }
 
     pub(crate) fn element_association(&mut self) {
         self.node(ElementAssociation, |p| {
             let has_choices = matches!(
-                p.lookahead_max_token_index(usize::MAX, [RightArrow, Comma]),
+                p.lookahead_max_token_index(usize::MAX, [RightArrow, Comma, SemiColon]),
                 Ok((RightArrow, _))
             );
             if has_choices {
@@ -229,7 +225,7 @@ impl Parser {
                     p.expect_token(RightArrow);
                 });
             }
-            p.conditional_expression();
+            p.expression();
         });
     }
 

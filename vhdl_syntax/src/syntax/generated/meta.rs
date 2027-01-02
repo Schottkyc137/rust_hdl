@@ -268,13 +268,13 @@ pub fn layout_of(kind: NodeKind) -> &'static Layout {
         NodeKind::ParameterMapAspect => ParameterMapAspectSyntax::META,
         NodeKind::ParameterSpecification => ParameterSpecificationSyntax::META,
         NodeKind::ParenthesizedCondition => ParenthesizedConditionSyntax::META,
+        NodeKind::ParenthesizedConditionalExpression => {
+            ParenthesizedConditionalExpressionSyntax::META
+        }
         NodeKind::ParenthesizedDiscreteRange => ParenthesizedDiscreteRangeSyntax::META,
         NodeKind::ParenthesizedElementResolution => ParenthesizedElementResolutionSyntax::META,
         NodeKind::ParenthesizedExpression => ParenthesizedExpressionSyntax::META,
         NodeKind::ParenthesizedExpressionList => ParenthesizedExpressionListSyntax::META,
-        NodeKind::ParenthesizedExpressionOrAggregate => {
-            ParenthesizedExpressionOrAggregateSyntax::META
-        }
         NodeKind::ParenthesizedInterfaceList => ParenthesizedInterfaceListSyntax::META,
         NodeKind::ParenthesizedProcessSensitivityList => {
             ParenthesizedProcessSensitivityListSyntax::META
@@ -314,7 +314,9 @@ pub fn layout_of(kind: NodeKind) -> &'static Layout {
         NodeKind::ProtectedTypeInstantiationDefinition => {
             ProtectedTypeInstantiationDefinitionSyntax::META
         }
-        NodeKind::QualifiedExpression => QualifiedExpressionSyntax::META,
+        NodeKind::QualExprAggregate => QualExprAggregateSyntax::META,
+        NodeKind::QualExprEmpty => QualExprEmptySyntax::META,
+        NodeKind::QualExprExpr => QualExprExprSyntax::META,
         NodeKind::QualifiedExpressionAllocator => QualifiedExpressionAllocatorSyntax::META,
         NodeKind::RangeConstraint => RangeConstraintSyntax::META,
         NodeKind::RecordConstraint => RecordConstraintSyntax::META,

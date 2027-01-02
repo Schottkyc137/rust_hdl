@@ -2,19 +2,16 @@
 source: vhdl_syntax/src/parser/productions/expression.rs
 expression: "expr_to_test_text(\"foo'(1+2)\")"
 ---
-QualifiedExpression
+QualExprExpr
   Name
     NameDesignatorPrefix
       Identifier 'foo'
   Tick
-  ParenthesizedExpressionOrAggregate
-    LeftPar
-    ElementAssociationList
-      ElementAssociation
-        BinaryExpression
-          LiteralExpression
-            AbstractLiteral '1'
-          Plus
-          LiteralExpression
-            AbstractLiteral '2'
-    RightPar
+  LeftPar
+  BinaryExpression
+    LiteralExpression
+      AbstractLiteral '1'
+    Plus
+    LiteralExpression
+      AbstractLiteral '2'
+  RightPar

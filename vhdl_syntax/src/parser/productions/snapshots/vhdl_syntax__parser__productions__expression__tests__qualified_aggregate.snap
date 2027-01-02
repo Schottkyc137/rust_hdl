@@ -2,12 +2,12 @@
 source: vhdl_syntax/src/parser/productions/expression.rs
 expression: "expr_to_test_text(\"foo'(others => '1')\")"
 ---
-QualifiedExpression
+QualExprAggregate
   Name
     NameDesignatorPrefix
       Identifier 'foo'
   Tick
-  ParenthesizedExpressionOrAggregate
+  Aggregate
     LeftPar
     ElementAssociationList
       ElementAssociation

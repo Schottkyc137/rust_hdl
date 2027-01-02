@@ -266,11 +266,14 @@ impl AstNode for ActualPartExpressionSyntax {
                 NodeKind::PhysicalLiteralExpression,
                 NodeKind::UnaryExpression,
                 NodeKind::BinaryExpression,
-                NodeKind::ParenthesizedExpressionOrAggregate,
+                NodeKind::ParenthesizedConditionalExpression,
+                NodeKind::Aggregate,
                 NodeKind::SubtypeIndicationAllocator,
                 NodeKind::QualifiedExpressionAllocator,
                 NodeKind::NameExpression,
-                NodeKind::QualifiedExpression,
+                NodeKind::QualExprExpr,
+                NodeKind::QualExprAggregate,
+                NodeKind::QualExprEmpty,
                 NodeKind::WhenElseExpression,
             ]),
         }],
@@ -374,11 +377,14 @@ impl AstNode for AfterClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -1198,11 +1204,14 @@ impl AstNode for ArrayIndexIncompleteTypeSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
             NodeKind::UnspecifiedTypeIndication,
         ],
     });
@@ -1255,11 +1264,14 @@ impl AstNode for ArrayIndexIncompleteTypeListSyntax {
                 NodeKind::PhysicalLiteralExpression,
                 NodeKind::UnaryExpression,
                 NodeKind::BinaryExpression,
-                NodeKind::ParenthesizedExpressionOrAggregate,
+                NodeKind::ParenthesizedConditionalExpression,
+                NodeKind::Aggregate,
                 NodeKind::SubtypeIndicationAllocator,
                 NodeKind::QualifiedExpressionAllocator,
                 NodeKind::NameExpression,
-                NodeKind::QualifiedExpression,
+                NodeKind::QualExprExpr,
+                NodeKind::QualExprAggregate,
+                NodeKind::QualExprEmpty,
                 NodeKind::UnspecifiedTypeIndication,
             ]),
         },
@@ -1430,11 +1442,14 @@ impl AstNode for AssertionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -1820,11 +1835,14 @@ impl AstNode for AttributeSpecificationSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::WhenElseExpression,
                 ]),
             },
@@ -1905,11 +1923,14 @@ impl AstNode for BinaryExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -1960,11 +1981,14 @@ impl AstNode for BinaryExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -3098,11 +3122,14 @@ impl AstNode for CaseGeneratePreambleSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -3475,11 +3502,14 @@ impl AstNode for CaseStatementPreambleSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -4934,11 +4964,14 @@ impl AstNode for ConditionClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -4976,11 +5009,14 @@ impl AstNode for ConditionalExpressionSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
             NodeKind::WhenElseExpression,
         ],
     });
@@ -5020,11 +5056,14 @@ impl AstNode for ConditionalOrUnaffectedExpressionSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
             NodeKind::UnaffectedExpression,
             NodeKind::WhenElseOrUnaffectedExpression,
         ],
@@ -6335,11 +6374,14 @@ impl AstNode for DisconnectionSpecificationSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -6459,11 +6501,14 @@ impl AstNode for DiscreteRangeSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
         ],
     });
     fn cast_unchecked(node: SyntaxNode) -> Self {
@@ -6506,11 +6551,14 @@ impl AstNode for DiscreteRangeChoiceSyntax {
                 NodeKind::PhysicalLiteralExpression,
                 NodeKind::UnaryExpression,
                 NodeKind::BinaryExpression,
-                NodeKind::ParenthesizedExpressionOrAggregate,
+                NodeKind::ParenthesizedConditionalExpression,
+                NodeKind::Aggregate,
                 NodeKind::SubtypeIndicationAllocator,
                 NodeKind::QualifiedExpressionAllocator,
                 NodeKind::NameExpression,
-                NodeKind::QualifiedExpression,
+                NodeKind::QualExprExpr,
+                NodeKind::QualExprAggregate,
+                NodeKind::QualExprEmpty,
             ]),
         }],
     });
@@ -6548,11 +6596,14 @@ impl AstNode for DiscreteRangeListSyntax {
                 NodeKind::PhysicalLiteralExpression,
                 NodeKind::UnaryExpression,
                 NodeKind::BinaryExpression,
-                NodeKind::ParenthesizedExpressionOrAggregate,
+                NodeKind::ParenthesizedConditionalExpression,
+                NodeKind::Aggregate,
                 NodeKind::SubtypeIndicationAllocator,
                 NodeKind::QualifiedExpressionAllocator,
                 NodeKind::NameExpression,
-                NodeKind::QualifiedExpression,
+                NodeKind::QualExprExpr,
+                NodeKind::QualExprAggregate,
+                NodeKind::QualExprEmpty,
             ]),
         },
         separator: &LayoutItem {
@@ -6662,18 +6713,20 @@ impl AstNode for ElementAssociationSyntax {
             LayoutItem {
                 optional: false,
                 repeated: false,
-                name: "conditional_expression",
+                name: "expression",
                 kind: LayoutItemKind::NodeChoice(&[
                     NodeKind::LiteralExpression,
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
-                    NodeKind::WhenElseExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -6695,11 +6748,8 @@ impl ElementAssociationSyntax {
             .filter_map(ElementChoicesSyntax::cast)
             .nth(0)
     }
-    pub fn conditional_expression(&self) -> Option<ConditionalExpressionSyntax> {
-        self.0
-            .children()
-            .filter_map(ConditionalExpressionSyntax::cast)
-            .nth(0)
+    pub fn expression(&self) -> Option<ExpressionSyntax> {
+        self.0.children().filter_map(ExpressionSyntax::cast).nth(0)
     }
 }
 #[derive(Debug, Clone)]
@@ -7135,11 +7185,14 @@ impl AstNode for ElseExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -7186,11 +7239,14 @@ impl AstNode for ElseExpressionOrUnaffectedSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                 ]),
             },
@@ -7285,11 +7341,14 @@ impl AstNode for ElseWhenExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -7307,11 +7366,14 @@ impl AstNode for ElseWhenExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -7367,11 +7429,14 @@ impl AstNode for ElseWhenExpressionOrUnaffectedSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                 ]),
             },
@@ -7446,11 +7511,14 @@ impl AstNode for ElseWhenWaveformSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -8964,7 +9032,8 @@ pub enum ExpressionSyntax {
     PhysicalLiteralExpression(PhysicalLiteralExpressionSyntax),
     UnaryExpression(UnaryExpressionSyntax),
     BinaryExpression(BinaryExpressionSyntax),
-    ParenthesizedExpressionOrAggregate(ParenthesizedExpressionOrAggregateSyntax),
+    ParenthesizedConditionalExpression(ParenthesizedConditionalExpressionSyntax),
+    Aggregate(AggregateSyntax),
     Allocator(AllocatorSyntax),
     NameExpression(NameExpressionSyntax),
     QualifiedExpression(QualifiedExpressionSyntax),
@@ -8976,11 +9045,14 @@ impl AstNode for ExpressionSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
         ],
     });
     fn cast_unchecked(node: SyntaxNode) -> Self {
@@ -9002,10 +9074,13 @@ impl AstNode for ExpressionSyntax {
                 node,
             ));
         }
-        if ParenthesizedExpressionOrAggregateSyntax::can_cast(&node) {
-            return ExpressionSyntax::ParenthesizedExpressionOrAggregate(
-                ParenthesizedExpressionOrAggregateSyntax::cast_unchecked(node),
+        if ParenthesizedConditionalExpressionSyntax::can_cast(&node) {
+            return ExpressionSyntax::ParenthesizedConditionalExpression(
+                ParenthesizedConditionalExpressionSyntax::cast_unchecked(node),
             );
+        }
+        if AggregateSyntax::can_cast(&node) {
+            return ExpressionSyntax::Aggregate(AggregateSyntax::cast_unchecked(node));
         }
         if AllocatorSyntax::can_cast(&node) {
             return ExpressionSyntax::Allocator(AllocatorSyntax::cast_unchecked(node));
@@ -9032,7 +9107,8 @@ impl Deref for ExpressionSyntax {
             ExpressionSyntax::PhysicalLiteralExpression(inner) => inner.deref(),
             ExpressionSyntax::UnaryExpression(inner) => inner.deref(),
             ExpressionSyntax::BinaryExpression(inner) => inner.deref(),
-            ExpressionSyntax::ParenthesizedExpressionOrAggregate(inner) => inner.deref(),
+            ExpressionSyntax::ParenthesizedConditionalExpression(inner) => inner.deref(),
+            ExpressionSyntax::Aggregate(inner) => inner.deref(),
             ExpressionSyntax::Allocator(inner) => inner.deref(),
             ExpressionSyntax::NameExpression(inner) => inner.deref(),
             ExpressionSyntax::QualifiedExpression(inner) => inner.deref(),
@@ -9053,11 +9129,14 @@ impl AstNode for ExpressionListSyntax {
                 NodeKind::PhysicalLiteralExpression,
                 NodeKind::UnaryExpression,
                 NodeKind::BinaryExpression,
-                NodeKind::ParenthesizedExpressionOrAggregate,
+                NodeKind::ParenthesizedConditionalExpression,
+                NodeKind::Aggregate,
                 NodeKind::SubtypeIndicationAllocator,
                 NodeKind::QualifiedExpressionAllocator,
                 NodeKind::NameExpression,
-                NodeKind::QualifiedExpression,
+                NodeKind::QualExprExpr,
+                NodeKind::QualExprAggregate,
+                NodeKind::QualExprEmpty,
             ]),
         },
         separator: &LayoutItem {
@@ -9099,11 +9178,14 @@ impl AstNode for ExpressionOrUnaffectedSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
             NodeKind::UnaffectedExpression,
         ],
     });
@@ -9700,11 +9782,14 @@ impl AstNode for FileOpenInformationSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -9757,11 +9842,14 @@ impl AstNode for FileOpenKindSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -11311,11 +11399,14 @@ impl AstNode for IfGenerateElsifSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -11395,11 +11486,14 @@ impl AstNode for IfGenerateIfSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -11668,11 +11762,14 @@ impl AstNode for IfStatementElsifSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -11817,11 +11914,14 @@ impl AstNode for IfStatementPreambleSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -12305,11 +12405,14 @@ impl AstNode for InitialValueSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::WhenElseExpression,
                 ]),
             },
@@ -16628,11 +16731,14 @@ impl AstNode for ParameterSpecificationSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -16688,11 +16794,14 @@ impl AstNode for ParenthesizedConditionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -16722,6 +16831,76 @@ impl ParenthesizedConditionSyntax {
     }
     pub fn condition(&self) -> Option<ExpressionSyntax> {
         self.0.children().filter_map(ExpressionSyntax::cast).nth(0)
+    }
+    pub fn right_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::RightPar)
+            .nth(0)
+    }
+}
+#[derive(Debug, Clone)]
+pub struct ParenthesizedConditionalExpressionSyntax(pub(crate) SyntaxNode);
+impl AstNode for ParenthesizedConditionalExpressionSyntax {
+    const META: &'static Layout = &Layout::Sequence(Sequence {
+        kind: NodeKind::ParenthesizedConditionalExpression,
+        items: &[
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "left_par",
+                kind: LayoutItemKind::Token(TokenKind::LeftPar),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "conditional_expression",
+                kind: LayoutItemKind::NodeChoice(&[
+                    NodeKind::LiteralExpression,
+                    NodeKind::PhysicalLiteralExpression,
+                    NodeKind::UnaryExpression,
+                    NodeKind::BinaryExpression,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
+                    NodeKind::SubtypeIndicationAllocator,
+                    NodeKind::QualifiedExpressionAllocator,
+                    NodeKind::NameExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
+                    NodeKind::WhenElseExpression,
+                ]),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "right_par",
+                kind: LayoutItemKind::Token(TokenKind::RightPar),
+            },
+        ],
+    });
+    fn cast_unchecked(node: SyntaxNode) -> Self {
+        ParenthesizedConditionalExpressionSyntax(node)
+    }
+}
+impl Deref for ParenthesizedConditionalExpressionSyntax {
+    type Target = SyntaxNode;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl ParenthesizedConditionalExpressionSyntax {
+    pub fn left_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::LeftPar)
+            .nth(0)
+    }
+    pub fn conditional_expression(&self) -> Option<ConditionalExpressionSyntax> {
+        self.0
+            .children()
+            .filter_map(ConditionalExpressionSyntax::cast)
+            .nth(0)
     }
     pub fn right_par_token(&self) -> Option<SyntaxToken> {
         self.0
@@ -16865,11 +17044,14 @@ impl AstNode for ParenthesizedExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -16954,62 +17136,6 @@ impl ParenthesizedExpressionListSyntax {
         self.0
             .children()
             .filter_map(ExpressionListSyntax::cast)
-            .nth(0)
-    }
-    pub fn right_par_token(&self) -> Option<SyntaxToken> {
-        self.0
-            .tokens()
-            .filter(|token| token.kind() == TokenKind::RightPar)
-            .nth(0)
-    }
-}
-#[derive(Debug, Clone)]
-pub struct ParenthesizedExpressionOrAggregateSyntax(pub(crate) SyntaxNode);
-impl AstNode for ParenthesizedExpressionOrAggregateSyntax {
-    const META: &'static Layout = &Layout::Sequence(Sequence {
-        kind: NodeKind::ParenthesizedExpressionOrAggregate,
-        items: &[
-            LayoutItem {
-                optional: false,
-                repeated: false,
-                name: "left_par",
-                kind: LayoutItemKind::Token(TokenKind::LeftPar),
-            },
-            LayoutItem {
-                optional: true,
-                repeated: false,
-                name: "element_association_list",
-                kind: LayoutItemKind::Node(NodeKind::ElementAssociationList),
-            },
-            LayoutItem {
-                optional: false,
-                repeated: false,
-                name: "right_par",
-                kind: LayoutItemKind::Token(TokenKind::RightPar),
-            },
-        ],
-    });
-    fn cast_unchecked(node: SyntaxNode) -> Self {
-        ParenthesizedExpressionOrAggregateSyntax(node)
-    }
-}
-impl Deref for ParenthesizedExpressionOrAggregateSyntax {
-    type Target = SyntaxNode;
-    fn deref(&self) -> &Self::Target {
-        &self.0
-    }
-}
-impl ParenthesizedExpressionOrAggregateSyntax {
-    pub fn left_par_token(&self) -> Option<SyntaxToken> {
-        self.0
-            .tokens()
-            .filter(|token| token.kind() == TokenKind::LeftPar)
-            .nth(0)
-    }
-    pub fn element_association_list(&self) -> Option<ElementAssociationListSyntax> {
-        self.0
-            .children()
-            .filter_map(ElementAssociationListSyntax::cast)
             .nth(0)
     }
     pub fn right_par_token(&self) -> Option<SyntaxToken> {
@@ -19462,10 +19588,10 @@ impl PuritySyntax {
     }
 }
 #[derive(Debug, Clone)]
-pub struct QualifiedExpressionSyntax(pub(crate) SyntaxNode);
-impl AstNode for QualifiedExpressionSyntax {
+pub struct QualExprAggregateSyntax(pub(crate) SyntaxNode);
+impl AstNode for QualExprAggregateSyntax {
     const META: &'static Layout = &Layout::Sequence(Sequence {
-        kind: NodeKind::QualifiedExpression,
+        kind: NodeKind::QualExprAggregate,
         items: &[
             LayoutItem {
                 optional: false,
@@ -19482,22 +19608,22 @@ impl AstNode for QualifiedExpressionSyntax {
             LayoutItem {
                 optional: false,
                 repeated: false,
-                name: "parenthesized_expression_or_aggregate",
-                kind: LayoutItemKind::Node(NodeKind::ParenthesizedExpressionOrAggregate),
+                name: "aggregate",
+                kind: LayoutItemKind::Node(NodeKind::Aggregate),
             },
         ],
     });
     fn cast_unchecked(node: SyntaxNode) -> Self {
-        QualifiedExpressionSyntax(node)
+        QualExprAggregateSyntax(node)
     }
 }
-impl Deref for QualifiedExpressionSyntax {
+impl Deref for QualExprAggregateSyntax {
     type Target = SyntaxNode;
     fn deref(&self) -> &Self::Target {
         &self.0
     }
 }
-impl QualifiedExpressionSyntax {
+impl QualExprAggregateSyntax {
     pub fn type_mark(&self) -> Option<NameSyntax> {
         self.0.children().filter_map(NameSyntax::cast).nth(0)
     }
@@ -19507,13 +19633,206 @@ impl QualifiedExpressionSyntax {
             .filter(|token| token.kind() == TokenKind::Tick)
             .nth(0)
     }
-    pub fn parenthesized_expression_or_aggregate(
-        &self,
-    ) -> Option<ParenthesizedExpressionOrAggregateSyntax> {
+    pub fn aggregate(&self) -> Option<AggregateSyntax> {
+        self.0.children().filter_map(AggregateSyntax::cast).nth(0)
+    }
+}
+#[derive(Debug, Clone)]
+pub struct QualExprEmptySyntax(pub(crate) SyntaxNode);
+impl AstNode for QualExprEmptySyntax {
+    const META: &'static Layout = &Layout::Sequence(Sequence {
+        kind: NodeKind::QualExprEmpty,
+        items: &[
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "type_mark",
+                kind: LayoutItemKind::Node(NodeKind::Name),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "tick",
+                kind: LayoutItemKind::Token(TokenKind::Tick),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "left_par",
+                kind: LayoutItemKind::Token(TokenKind::LeftPar),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "right_par",
+                kind: LayoutItemKind::Token(TokenKind::RightPar),
+            },
+        ],
+    });
+    fn cast_unchecked(node: SyntaxNode) -> Self {
+        QualExprEmptySyntax(node)
+    }
+}
+impl Deref for QualExprEmptySyntax {
+    type Target = SyntaxNode;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl QualExprEmptySyntax {
+    pub fn type_mark(&self) -> Option<NameSyntax> {
+        self.0.children().filter_map(NameSyntax::cast).nth(0)
+    }
+    pub fn tick_token(&self) -> Option<SyntaxToken> {
         self.0
-            .children()
-            .filter_map(ParenthesizedExpressionOrAggregateSyntax::cast)
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::Tick)
             .nth(0)
+    }
+    pub fn left_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::LeftPar)
+            .nth(0)
+    }
+    pub fn right_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::RightPar)
+            .nth(0)
+    }
+}
+#[derive(Debug, Clone)]
+pub struct QualExprExprSyntax(pub(crate) SyntaxNode);
+impl AstNode for QualExprExprSyntax {
+    const META: &'static Layout = &Layout::Sequence(Sequence {
+        kind: NodeKind::QualExprExpr,
+        items: &[
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "type_mark",
+                kind: LayoutItemKind::Node(NodeKind::Name),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "tick",
+                kind: LayoutItemKind::Token(TokenKind::Tick),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "left_par",
+                kind: LayoutItemKind::Token(TokenKind::LeftPar),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "expression",
+                kind: LayoutItemKind::NodeChoice(&[
+                    NodeKind::LiteralExpression,
+                    NodeKind::PhysicalLiteralExpression,
+                    NodeKind::UnaryExpression,
+                    NodeKind::BinaryExpression,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
+                    NodeKind::SubtypeIndicationAllocator,
+                    NodeKind::QualifiedExpressionAllocator,
+                    NodeKind::NameExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
+                ]),
+            },
+            LayoutItem {
+                optional: false,
+                repeated: false,
+                name: "right_par",
+                kind: LayoutItemKind::Token(TokenKind::RightPar),
+            },
+        ],
+    });
+    fn cast_unchecked(node: SyntaxNode) -> Self {
+        QualExprExprSyntax(node)
+    }
+}
+impl Deref for QualExprExprSyntax {
+    type Target = SyntaxNode;
+    fn deref(&self) -> &Self::Target {
+        &self.0
+    }
+}
+impl QualExprExprSyntax {
+    pub fn type_mark(&self) -> Option<NameSyntax> {
+        self.0.children().filter_map(NameSyntax::cast).nth(0)
+    }
+    pub fn tick_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::Tick)
+            .nth(0)
+    }
+    pub fn left_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::LeftPar)
+            .nth(0)
+    }
+    pub fn expression(&self) -> Option<ExpressionSyntax> {
+        self.0.children().filter_map(ExpressionSyntax::cast).nth(0)
+    }
+    pub fn right_par_token(&self) -> Option<SyntaxToken> {
+        self.0
+            .tokens()
+            .filter(|token| token.kind() == TokenKind::RightPar)
+            .nth(0)
+    }
+}
+#[derive(Debug, Clone)]
+pub enum QualifiedExpressionSyntax {
+    QualExprExpr(QualExprExprSyntax),
+    QualExprAggregate(QualExprAggregateSyntax),
+    QualExprEmpty(QualExprEmptySyntax),
+}
+impl AstNode for QualifiedExpressionSyntax {
+    const META: &'static Layout = &Layout::Choice(Choice {
+        options: &[
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
+        ],
+    });
+    fn cast_unchecked(node: SyntaxNode) -> Self {
+        if QualExprExprSyntax::can_cast(&node) {
+            return QualifiedExpressionSyntax::QualExprExpr(QualExprExprSyntax::cast_unchecked(
+                node,
+            ));
+        }
+        if QualExprAggregateSyntax::can_cast(&node) {
+            return QualifiedExpressionSyntax::QualExprAggregate(
+                QualExprAggregateSyntax::cast_unchecked(node),
+            );
+        }
+        if QualExprEmptySyntax::can_cast(&node) {
+            return QualifiedExpressionSyntax::QualExprEmpty(QualExprEmptySyntax::cast_unchecked(
+                node,
+            ));
+        }
+        unreachable!(
+            "cast_unchecked called with unexpected node kind {:?}",
+            node.kind()
+        )
+    }
+}
+impl Deref for QualifiedExpressionSyntax {
+    type Target = SyntaxNode;
+    fn deref(&self) -> &Self::Target {
+        match self {
+            QualifiedExpressionSyntax::QualExprExpr(inner) => inner.deref(),
+            QualifiedExpressionSyntax::QualExprAggregate(inner) => inner.deref(),
+            QualifiedExpressionSyntax::QualExprEmpty(inner) => inner.deref(),
+        }
     }
 }
 #[derive(Debug, Clone)]
@@ -19532,7 +19851,11 @@ impl AstNode for QualifiedExpressionAllocatorSyntax {
                 optional: false,
                 repeated: false,
                 name: "qualified_expression",
-                kind: LayoutItemKind::Node(NodeKind::QualifiedExpression),
+                kind: LayoutItemKind::NodeChoice(&[
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
+                ]),
             },
         ],
     });
@@ -19573,11 +19896,14 @@ impl AstNode for RangeSyntax {
             NodeKind::PhysicalLiteralExpression,
             NodeKind::UnaryExpression,
             NodeKind::BinaryExpression,
-            NodeKind::ParenthesizedExpressionOrAggregate,
+            NodeKind::ParenthesizedConditionalExpression,
+            NodeKind::Aggregate,
             NodeKind::SubtypeIndicationAllocator,
             NodeKind::QualifiedExpressionAllocator,
             NodeKind::NameExpression,
-            NodeKind::QualifiedExpression,
+            NodeKind::QualExprExpr,
+            NodeKind::QualExprAggregate,
+            NodeKind::QualExprEmpty,
         ],
     });
     fn cast_unchecked(node: SyntaxNode) -> Self {
@@ -19624,11 +19950,14 @@ impl AstNode for RangeConstraintSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -20220,11 +20549,14 @@ impl AstNode for RejectClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -20312,11 +20644,14 @@ impl AstNode for ReportClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -20369,11 +20704,14 @@ impl AstNode for ReportStatementSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -20847,11 +21185,14 @@ impl AstNode for SelectedAssignmentPreambleSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -20916,11 +21257,14 @@ impl AstNode for SelectedExpressionItemSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -22089,11 +22433,14 @@ impl AstNode for SeverityClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -22616,11 +22963,14 @@ impl AstNode for SimpleForceAssignmentSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                     NodeKind::WhenElseOrUnaffectedExpression,
                 ]),
@@ -22769,11 +23119,14 @@ impl AstNode for SimpleRangeSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -22794,11 +23147,14 @@ impl AstNode for SimpleRangeSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -22995,11 +23351,14 @@ impl AstNode for SimpleVariableAssignmentSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                     NodeKind::WhenElseOrUnaffectedExpression,
                 ]),
@@ -24333,11 +24692,14 @@ impl AstNode for TimeoutClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -24637,11 +24999,14 @@ impl AstNode for UnaryExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -25104,11 +25469,14 @@ impl AstNode for ValueReturnStatementSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                     NodeKind::WhenElseOrUnaffectedExpression,
                 ]),
@@ -25587,11 +25955,14 @@ impl AstNode for WaveformElementSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -25679,11 +26050,14 @@ impl AstNode for WhenClauseSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -25836,11 +26210,14 @@ impl AstNode for WhenExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
             LayoutItem {
@@ -25858,11 +26235,14 @@ impl AstNode for WhenExpressionSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -25906,11 +26286,14 @@ impl AstNode for WhenExpressionOrUnaffectedSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                     NodeKind::UnaffectedExpression,
                 ]),
             },
@@ -25973,11 +26356,14 @@ impl AstNode for WhenWaveformSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],
@@ -26027,11 +26413,14 @@ impl AstNode for WhileSchemeSyntax {
                     NodeKind::PhysicalLiteralExpression,
                     NodeKind::UnaryExpression,
                     NodeKind::BinaryExpression,
-                    NodeKind::ParenthesizedExpressionOrAggregate,
+                    NodeKind::ParenthesizedConditionalExpression,
+                    NodeKind::Aggregate,
                     NodeKind::SubtypeIndicationAllocator,
                     NodeKind::QualifiedExpressionAllocator,
                     NodeKind::NameExpression,
-                    NodeKind::QualifiedExpression,
+                    NodeKind::QualExprExpr,
+                    NodeKind::QualExprAggregate,
+                    NodeKind::QualExprEmpty,
                 ]),
             },
         ],

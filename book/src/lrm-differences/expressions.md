@@ -62,7 +62,8 @@ Expression =
 +| PhysicalLiteral
 +| UnaryExpression
 +| BinaryExpression
-+| ParenthesizedExpressionOrAggregate
++| '(' ConditionalExpression ')'
++| Aggregate
 +| Allocator
 +| Name
 +| QualifiedExpression
@@ -122,20 +123,6 @@ Their operators subsume the LRM's individual operators:
 - Sign
 ```
 
-## Qualified Expression
-
-As part of the [name broadening strategy](./name.md), the qualified expression was broadened, with `ParenthesizedExpressionOrAggregate` subsuming all the alternatives:
-
-```diff
-QualifiedExpression =
--  TypeMark ''' '(' Expression ')'
--| TypeMark ''' Aggregate
--| TypeMark ''' '(' ')'
-+  TypeMark
-+  '''
-+  ParenthesizedExpressionOrAggregate
-```
-
 ## Choice
 
 Similarly, every alternative of a choice except the `others` keyword is already covered by a plain `DiscreteRange`, which already covers `SimpleExpression`, and `SimpleName`:
@@ -147,15 +134,6 @@ Choice =
 -| SimpleName
 +  DiscreteRange
  | 'others'
-```
-
-Since the modified grammar has no separate parenthesized expression (only `ParenthesizedExpressionOrAggregate`), the `Expression` in the `ElementAssociation` was upgraded to a `ConditionalExpression`.
-
-```diff
-ElementAssociation =
-   (Choices '=>')?
--  Expression
-+  ConditionalExpression
 ```
 
 ## Ranges
@@ -180,16 +158,6 @@ SimpleRange =
 -  SimpleExpression
 +  Rhs
 ```
-
-## Aggregates
-
-Since aggregates closely resemble expressions and cannot easily be distinguished from them, a new production, `ParenthesizedExpressionOrAggregate`, subsumes the two:
-
-```diff
-+ ParenthesizedExpressionOrAggregate
-```
-
-Note that in contexts where there is no ambiguity (currently only `Target`), an `Aggregate` is still used, unchanged from the LRM.
 
 ## Literals
 

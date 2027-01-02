@@ -6,14 +6,14 @@ expression: "$crate :: parser :: test_utils :: render_recovery(code, & tree, & d
 t'()
 
 == tree ==
-QualifiedExpression
+QualExprExpr
   Name
     NameDesignatorPrefix
       Identifier 't'
   Tick
-  ParenthesizedExpressionOrAggregate
-    LeftPar
-    RightPar
+  LeftPar
+  RightPar
 
 == diagnostics ==
-1:4 expected ElementAssociationList
+1:4..1:5 unexpected ')'
+1:5 expected ')'

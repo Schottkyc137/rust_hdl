@@ -5,14 +5,12 @@ expression: "to_test_text(Parser::actual_part, \"(foo) + 1\")"
 ActualPart
   ActualPartExpression
     BinaryExpression
-      ParenthesizedExpressionOrAggregate
+      ParenthesizedConditionalExpression
         LeftPar
-        ElementAssociationList
-          ElementAssociation
-            NameExpression
-              Name
-                NameDesignatorPrefix
-                  Identifier 'foo'
+        NameExpression
+          Name
+            NameDesignatorPrefix
+              Identifier 'foo'
         RightPar
       Plus
       LiteralExpression

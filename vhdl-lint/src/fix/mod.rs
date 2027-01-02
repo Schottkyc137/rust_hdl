@@ -198,7 +198,7 @@ mod tests {
         assert!(errors.is_empty(), "{errors:?}");
         let condition = design
             .descendants()
-            .find(|node| node.kind() == NodeKind::ParenthesizedExpressionOrAggregate)
+            .find(|node| node.kind() == NodeKind::ParenthesizedConditionalExpression)
             .unwrap();
         let parens = condition
             .children_with_tokens()

@@ -10,12 +10,11 @@ SimpleVariableAssignment
   ColonEq
   QualifiedExpressionAllocator
     Keyword(New)
-    QualifiedExpression
+    QualExprEmpty
       Name
         NameDesignatorPrefix
           Identifier 't'
       Tick
-      ParenthesizedExpressionOrAggregate
-        LeftPar
-        RightPar
+      LeftPar
+      RightPar
   SemiColon
